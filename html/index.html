@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Avaliação - Prova Online</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <span class="icon-letter">A</span>
+                </div>
+                <h1>Avaliação Online</h1>
+            </div>
+            <div class="timer">
+                <div class="timer-icon">⏱</div>
+                <span class="timer-text">Tempo restante: <strong>45:00</strong></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Container principal -->
+    <main class="container">
+        <!-- Barra de progresso -->
+        <div class="progress-section">
+            <div class="progress-info">
+                <span class="question-counter">Questão 1 de 10</span>
+                <span class="progress-percentage">10%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 10%;"></div>
+            </div>
+        </div>
+
+        <!-- Card da questão -->
+        <div class="question-card">
+            <div class="question-header">
+                <span class="question-badge">Múltipla Escolha</span>
+                <span class="question-points">2.0 pontos</span>
+            </div>
+            
+            <div class="question-content">
+                <h2 class="question-title">
+                    Qual das seguintes estruturas de dados opera segundo o princípio LIFO (Last In, First Out)?
+                </h2>
+            </div>
+
+            <form class="options-container" method="post" action="questao2.html">
+                <label class="option">
+                    <input type="radio" name="answer" value="a">
+                    <div class="option-content">
+                        <span class="option-letter">A</span>
+                        <span class="option-text">Fila (Queue)</span>
+                    </div>
+                </label>
+
+                <label class="option">
+                    <input type="radio" name="answer" value="b" checked>
+                    <div class="option-content">
+                        <span class="option-letter">B</span>
+                        <span class="option-text">Pilha (Stack)</span>
+                    </div>
+                </label>
+
+                <label class="option">
+                    <input type="radio" name="answer" value="c">
+                    <div class="option-content">
+                        <span class="option-letter">C</span>
+                        <span class="option-text">Lista Encadeada (Linked List)</span>
+                    </div>
+                </label>
+
+                <label class="option">
+                    <input type="radio" name="answer" value="d">
+                    <div class="option-content">
+                        <span class="option-letter">D</span>
+                        <span class="option-text">Árvore Binária (Binary Tree)</span>
+                    </div>
+                </label>
+
+                <!-- Botões de navegação dentro do form -->
+                <div class="navigation-buttons">
+                    <button type="button" class="btn btn-secondary" disabled>
+                        <span>← Anterior</span>
+                    </button>
+                    
+                    <button type="submit" class="btn btn-primary">
+                        <span>Salvar e Avançar</span>
+                    </button>
+
+                    <a href="questao2.html" class="btn btn-secondary">
+                        <span>Próxima →</span>
+                    </a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Painel lateral de navegação das questões -->
+        <div class="questions-panel">
+            <h3>Navegação Rápida</h3>
+            <div class="questions-grid">
+                <a href="index.html" class="question-number current">1</a>
+                <a href="questao2.html" class="question-number">2</a>
+                <a href="questao3.html" class="question-number">3</a>
+                <a href="questao4.html" class="question-number">4</a>
+                <a href="questao5.html" class="question-number">5</a>
+                <a href="questao6.html" class="question-number">6</a>
+                <a href="questao7.html" class="question-number">7</a>
+                <a href="questao8.html" class="question-number">8</a>
+                <a href="questao9.html" class="question-number">9</a>
+                <a href="questao10.html" class="question-number">10</a>
+            </div>
+            <div class="panel-legend">
+                <div class="legend-item">
+                    <span class="legend-badge answered"></span>
+                    <span>Respondida</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-badge current"></span>
+                    <span>Atual</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-badge unanswered"></span>
+                    <span>Não respondida</span>
+                </div>
+            </div>
+            <a href="finalizar.html" class="btn btn-finish">Finalizar Prova</a>
+        </div>
+    </main>
+</body>
+</html>
