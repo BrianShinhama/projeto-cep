@@ -177,6 +177,20 @@
             font-size: 13px; color: rgba(255,255,255,.75);
         }
 
+        .score-aluno {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 50px;
+            padding: 5px 14px;
+            font-size: 13px;
+            color: rgba(255,255,255,.9);
+            font-weight: 600;
+        }
+
         .score-big {
             text-align: right;
             flex-shrink: 0;
@@ -394,6 +408,10 @@
                 <div class="score-header-text">
                     <h2>Resultado Final</h2>
                     <p>Avaliação de Fundamentos de Tecnologia</p>
+                    <div class="score-aluno" id="alunoInfo" style="display:none">
+                        <span>👤</span>
+                        <span id="alunoInfoText"></span>
+                    </div>
                 </div>
                 <div class="score-big">
                     <div class="score-number" id="notaFinal">—</div>
@@ -441,6 +459,18 @@
     </main>
 
     <script>
+        // Exibe nome e turma do aluno
+        const alunoNome  = localStorage.getItem("alunoNome");
+        const alunoTurma = localStorage.getItem("alunoTurma");
+        if (alunoNome || alunoTurma) {
+            const infoEl = document.getElementById("alunoInfo");
+            const textEl = document.getElementById("alunoInfoText");
+            let texto = alunoNome || "";
+            if (alunoTurma) texto += (texto ? " · " : "") + alunoTurma;
+            textEl.textContent = texto;
+            infoEl.style.display = "inline-flex";
+        }
+
         // Gabarito correto
         const gabarito = { q1:"b", q2:"c", q3:"c", q4:"b", q5:"b", q6:"c", q7:"b", q8:"b", q9:"b", q10:"b" };
 

@@ -438,6 +438,97 @@
             font-size: 13px; color: rgba(255,255,255,.4);
         }
 
+        /* ── Entry Form ── */
+        .entry-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 14px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            flex: 1;
+        }
+
+        .form-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+            color: rgba(255,255,255,.7);
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1.5px solid rgba(255,255,255,.2);
+            background: rgba(255,255,255,.1);
+            color: #fff;
+            font-family: var(--font-body);
+            font-size: 14px;
+            font-weight: 500;
+            outline: none;
+            transition: .2s ease;
+            backdrop-filter: blur(8px);
+        }
+
+        .form-input::placeholder { color: rgba(255,255,255,.4); }
+
+        .form-input:focus,
+        .form-select:focus {
+            border-color: rgba(255,255,255,.55);
+            background: rgba(255,255,255,.18);
+            box-shadow: 0 0 0 3px rgba(255,255,255,.1);
+        }
+
+        .form-input.error,
+        .select-wrapper.error .form-select {
+            border-color: #FF6B6B;
+            box-shadow: 0 0 0 3px rgba(255,107,107,.2);
+        }
+
+        .select-wrapper {
+            position: relative;
+        }
+
+        .form-select {
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+            padding-right: 40px;
+        }
+
+        .form-select option {
+            background: var(--red-deep);
+            color: #fff;
+        }
+
+        .select-arrow {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255,255,255,.6);
+            font-size: 14px;
+            pointer-events: none;
+        }
+
+        .form-error {
+            font-size: 13px;
+            color: #FF9494;
+            font-weight: 500;
+            min-height: 18px;
+        }
+
         /* ── Responsive ── */
         @media (max-width: 900px) {
             .hero-content { flex-direction: column; gap: 36px; padding-bottom: 60px; }
@@ -454,6 +545,7 @@
             .hero-title { font-size: 32px; }
             .hero-actions { flex-direction: column; }
             .btn { width: 100%; }
+            .form-row { flex-direction: column; }
         }
     </style>
 </head>
@@ -488,15 +580,42 @@
                     Bem-vindo à sua avaliação. Leia cada questão com atenção, administre seu tempo e responda com confiança. Boa prova!
                 </p>
 
-                <div class="hero-actions">
-                    <a href="index.html" class="btn btn-white">
-                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                        Iniciar Prova
-                    </a>
-                    <a href="#instruções" class="btn btn-ghost">
-                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                        Ver Instruções
-                    </a>
+                <div class="entry-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="nomeAluno">Nome completo</label>
+                            <input
+                                type="text"
+                                id="nomeAluno"
+                                class="form-input"
+                                placeholder="Digite seu nome..."
+                                autocomplete="off"
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="turmaAluno">Turma</label>
+                            <div class="select-wrapper">
+                                <select id="turmaAluno" class="form-select">
+                                    <option value="" disabled selected>Selecione sua turma</option>
+                                    <option value="IDEV3">IDEV3 (Desenvolvimento de Sistemas)</option>
+                                    <option value="IMEC3">IMEC3 (Mecânica)</option>
+                                    <option value="IELE3">IELE3 (Elétrica)</option>
+                                </select>
+                                <span class="select-arrow">▾</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="form-error" id="formError"></p>
+                    <div class="hero-actions">
+                        <button onclick="iniciarProva()" class="btn btn-white">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            Iniciar Prova
+                        </button>
+                        <a href="#instruções" class="btn btn-ghost">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                            Ver Instruções
+                        </a>
+                    </div>
                 </div>
             </div>
 
@@ -615,7 +734,7 @@
         <div class="cta-content">
             <h2 class="cta-title">Pronto para começar?</h2>
             <p class="cta-desc">O cronômetro só inicia quando você abrir a primeira questão. Boa sorte!</p>
-            <a href="index.html" class="btn btn-white">
+            <a href="#inicio-form" class="btn btn-white" onclick="document.getElementById('nomeAluno').focus()">
                 <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
                 Iniciar Prova Agora
             </a>
@@ -626,5 +745,51 @@
         <p>Sistema de Avaliação Online &nbsp;·&nbsp; Todos os direitos reservados &nbsp;·&nbsp; 2025</p>
     </footer>
 
+    <script>
+        // Limpa dados de prova anterior ao acessar a tela de início
+        localStorage.removeItem("respostas");
+        localStorage.removeItem("tempoRestante");
+
+        function iniciarProva() {
+            const nome = document.getElementById("nomeAluno").value.trim();
+            const turma = document.getElementById("turmaAluno").value;
+            const errorEl = document.getElementById("formError");
+            const nomeInput = document.getElementById("nomeAluno");
+            const selectWrapper = document.getElementById("turmaAluno").closest(".select-wrapper");
+
+            // Reset erros
+            nomeInput.classList.remove("error");
+            selectWrapper.classList.remove("error");
+            errorEl.textContent = "";
+
+            if (!nome && !turma) {
+                nomeInput.classList.add("error");
+                selectWrapper.classList.add("error");
+                errorEl.textContent = "⚠ Preencha seu nome e selecione sua turma para continuar.";
+                return;
+            }
+            if (!nome) {
+                nomeInput.classList.add("error");
+                errorEl.textContent = "⚠ Digite seu nome completo para continuar.";
+                return;
+            }
+            if (!turma) {
+                selectWrapper.classList.add("error");
+                errorEl.textContent = "⚠ Selecione sua turma para continuar.";
+                return;
+            }
+
+            // Salva dados do aluno
+            localStorage.setItem("alunoNome", nome);
+            localStorage.setItem("alunoTurma", turma);
+
+            window.location.href = "index.html";
+        }
+
+        // Permite submeter com Enter no campo nome
+        document.getElementById("nomeAluno").addEventListener("keydown", function(e) {
+            if (e.key === "Enter") iniciarProva();
+        });
+    </script>
 </body>
 </html>
