@@ -3,135 +3,793 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema de Avaliação - Prova Online</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>Avaliação Online — Início</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --red-deep:    #8B0000;
+            --red-primary: #C0392B;
+            --red-bright:  #E74C3C;
+            --red-light:   #FADBD8;
+            --red-pale:    #FDF2F1;
+            --ink:         #1A0A0A;
+            --ink-muted:   #5C3D3D;
+            --ink-subtle:  #9E7070;
+            --cream:       #FBF7F7;
+            --white:       #FFFFFF;
+            --border:      #EDD8D8;
+            --font-display:'Playfair Display', Georgia, serif;
+            --font-body:   'DM Sans', system-ui, sans-serif;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--cream);
+            color: var(--ink);
+            min-height: 100vh;
+        }
+
+        /* ── HERO SECTION ── */
+        .hero {
+            background:
+                radial-gradient(ellipse at 70% 50%, rgba(192,57,43,.18) 0%, transparent 60%),
+                linear-gradient(135deg, var(--red-deep) 0%, #6B0000 40%, #3D0000 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative pattern */
+        .hero::before {
+            content: '';
+            position: absolute; inset: 0;
+            background-image:
+                radial-gradient(circle at 20% 80%, rgba(255,255,255,.04) 1px, transparent 1px),
+                radial-gradient(circle at 80% 20%, rgba(255,255,255,.04) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+        }
+
+        /* Decorative large circle */
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 700px; height: 700px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,.06);
+            top: -200px; right: -200px;
+            pointer-events: none;
+        }
+
+        /* ── Navbar ── */
+        .navbar {
+            position: relative; z-index: 10;
+            max-width: 1100px; width: 100%;
+            margin: 0 auto;
+            padding: 24px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            animation: fadeDown .5s ease both;
+        }
+
+        @keyframes fadeDown {
+            from { opacity: 0; transform: translateY(-16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo { display: flex; align-items: center; gap: 12px; }
+
+        .logo-icon {
+            width: 42px; height: 42px;
+            background: rgba(255,255,255,.15);
+            border: 2px solid rgba(255,255,255,.3);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .icon-letter {
+            font-family: var(--font-display);
+            font-size: 22px; font-weight: 700; color: #fff;
+        }
+
+        .logo-name {
+            font-family: var(--font-display);
+            font-size: 20px; font-weight: 600; color: #fff;
+            letter-spacing: .2px;
+        }
+
+        .nav-tag {
+            font-size: 12px; font-weight: 600;
+            color: rgba(255,255,255,.7);
+            background: rgba(255,255,255,.1);
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 50px;
+            padding: 5px 14px;
+            letter-spacing: .5px;
+            text-transform: uppercase;
+        }
+
+        /* ── Hero Content ── */
+        .hero-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            max-width: 1100px; width: 100%;
+            margin: 0 auto;
+            padding: 20px 32px 80px;
+            position: relative; z-index: 5;
+            gap: 60px;
+        }
+
+        .hero-left { flex: 1; animation: fadeLeft .7s ease .1s both; }
+
+        @keyframes fadeLeft {
+            from { opacity: 0; transform: translateX(-28px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,.1);
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 50px;
+            padding: 6px 16px 6px 10px;
+            margin-bottom: 28px;
+        }
+
+        .eyebrow-dot {
+            width: 8px; height: 8px;
+            background: #FF6B6B;
+            border-radius: 50%;
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50%       { opacity: .6; transform: scale(.8); }
+        }
+
+        .hero-eyebrow span {
+            font-size: 12px; font-weight: 600;
+            color: rgba(255,255,255,.85);
+            text-transform: uppercase; letter-spacing: .8px;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(36px, 5vw, 58px);
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .hero-title em {
+            font-style: italic;
+            color: #FF9494;
+        }
+
+        .hero-desc {
+            font-size: 16px;
+            color: rgba(255,255,255,.75);
+            line-height: 1.7;
+            max-width: 480px;
+            margin-bottom: 40px;
+        }
+
+        .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            gap: 9px;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-family: var(--font-body);
+            font-size: 15px; font-weight: 600;
+            text-decoration: none; cursor: pointer; border: none;
+            transition: .22s cubic-bezier(.4,0,.2,1);
+            line-height: 1;
+        }
+
+        .btn-white {
+            background: #fff;
+            color: var(--red-deep);
+            box-shadow: 0 4px 20px rgba(0,0,0,.2);
+        }
+
+        .btn-white:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(0,0,0,.28);
+            background: var(--red-pale);
+        }
+
+        .btn-ghost {
+            background: rgba(255,255,255,.1);
+            color: rgba(255,255,255,.9);
+            border: 1.5px solid rgba(255,255,255,.25);
+        }
+
+        .btn-ghost:hover {
+            background: rgba(255,255,255,.18);
+            border-color: rgba(255,255,255,.4);
+            transform: translateY(-1px);
+        }
+
+        /* ── Hero Card ── */
+        .hero-right { animation: fadeRight .7s ease .2s both; flex-shrink: 0; }
+
+        @keyframes fadeRight {
+            from { opacity: 0; transform: translateX(28px); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+
+        .info-card {
+            background: rgba(255,255,255,.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 20px;
+            padding: 28px;
+            width: 300px;
+        }
+
+        .info-card-title {
+            font-family: var(--font-display);
+            font-size: 16px; font-weight: 600;
+            color: rgba(255,255,255,.9);
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255,255,255,.15);
+        }
+
+        .info-list { display: flex; flex-direction: column; gap: 12px; }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .info-icon {
+            width: 36px; height: 36px;
+            background: rgba(255,255,255,.12);
+            border-radius: 9px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+
+        .info-item-text { flex: 1; }
+
+        .info-item-label {
+            font-size: 11px; font-weight: 600;
+            color: rgba(255,255,255,.55);
+            text-transform: uppercase; letter-spacing: .6px;
+            margin-bottom: 1px;
+        }
+
+        .info-item-value {
+            font-size: 14px; font-weight: 600;
+            color: rgba(255,255,255,.9);
+        }
+
+        .info-divider {
+            border: none;
+            border-top: 1px solid rgba(255,255,255,.12);
+            margin: 4px 0;
+        }
+
+        /* ── Sections below hero ── */
+        .section {
+            max-width: 1100px; margin: 0 auto;
+            padding: 72px 32px;
+        }
+
+        .section-eyebrow {
+            font-size: 11px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1.2px;
+            color: var(--red-primary);
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 32px; font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 14px;
+        }
+
+        .section-desc {
+            font-size: 16px; color: var(--ink-muted);
+            max-width: 560px; line-height: 1.65;
+            margin-bottom: 44px;
+        }
+
+        /* ── Steps ── */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .step-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px 24px;
+            box-shadow: 0 2px 10px rgba(139,0,0,.06);
+            transition: .22s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step-card::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--red-deep), var(--red-bright));
+            border-radius: 4px 0 0 4px;
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: .3s ease;
+        }
+
+        .step-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(139,0,0,.12); }
+        .step-card:hover::before { transform: scaleY(1); }
+
+        .step-num {
+            font-family: var(--font-display);
+            font-size: 48px; font-weight: 700;
+            color: var(--red-light);
+            line-height: 1;
+            margin-bottom: 14px;
+        }
+
+        .step-title {
+            font-size: 16px; font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 8px;
+        }
+
+        .step-desc { font-size: 14px; color: var(--ink-muted); line-height: 1.6; }
+
+        /* ── Topics ── */
+        .topics-section { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .topic-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 16px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            background: var(--cream);
+            transition: .2s ease;
+        }
+
+        .topic-item:hover {
+            border-color: var(--red-light);
+            background: var(--red-pale);
+        }
+
+        .topic-icon {
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .topic-text {
+            font-size: 14px; font-weight: 600;
+            color: var(--ink);
+        }
+
+        /* ── CTA ── */
+        .cta-section {
+            background: linear-gradient(135deg, var(--red-deep), var(--red-primary));
+            padding: 72px 32px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse at center, rgba(255,255,255,.06) 0%, transparent 70%);
+        }
+
+        .cta-content { position: relative; z-index: 1; }
+
+        .cta-title {
+            font-family: var(--font-display);
+            font-size: 36px; font-weight: 700;
+            color: #fff;
+            margin-bottom: 14px;
+        }
+
+        .cta-desc {
+            font-size: 16px; color: rgba(255,255,255,.75);
+            max-width: 480px; margin: 0 auto 36px;
+            line-height: 1.65;
+        }
+
+        /* ── Footer ── */
+        footer {
+            background: var(--ink);
+            padding: 28px 32px;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 13px; color: rgba(255,255,255,.4);
+        }
+
+        /* ── Entry Form ── */
+        .entry-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 14px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            flex: 1;
+        }
+
+        .form-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+            color: rgba(255,255,255,.7);
+        }
+
+        .form-input,
+        .form-select {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1.5px solid rgba(255,255,255,.2);
+            background: rgba(255,255,255,.1);
+            color: #fff;
+            font-family: var(--font-body);
+            font-size: 14px;
+            font-weight: 500;
+            outline: none;
+            transition: .2s ease;
+            backdrop-filter: blur(8px);
+        }
+
+        .form-input::placeholder { color: rgba(255,255,255,.4); }
+
+        .form-input:focus,
+        .form-select:focus {
+            border-color: rgba(255,255,255,.55);
+            background: rgba(255,255,255,.18);
+            box-shadow: 0 0 0 3px rgba(255,255,255,.1);
+        }
+
+        .form-input.error,
+        .select-wrapper.error .form-select {
+            border-color: #FF6B6B;
+            box-shadow: 0 0 0 3px rgba(255,107,107,.2);
+        }
+
+        .select-wrapper {
+            position: relative;
+        }
+
+        .form-select {
+            appearance: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+            padding-right: 40px;
+        }
+
+        .form-select option {
+            background: var(--red-deep);
+            color: #fff;
+        }
+
+        .select-arrow {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255,255,255,.6);
+            font-size: 14px;
+            pointer-events: none;
+        }
+
+        .form-error {
+            font-size: 13px;
+            color: #FF9494;
+            font-weight: 500;
+            min-height: 18px;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 900px) {
+            .hero-content { flex-direction: column; gap: 36px; padding-bottom: 60px; }
+            .hero-right { width: 100%; }
+            .info-card { width: 100%; }
+            .steps-grid { grid-template-columns: 1fr; }
+            .topics-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 520px) {
+            .navbar { padding: 20px; }
+            .hero-content { padding: 10px 20px 48px; }
+            .section { padding: 48px 20px; }
+            .hero-title { font-size: 32px; }
+            .hero-actions { flex-direction: column; }
+            .btn { width: 100%; }
+            .form-row { flex-direction: column; }
+        }
+    </style>
 </head>
 <body>
-    <!-- Cabeçalho -->
-    <header class="header">
-        <div class="header-content">
+
+    <!-- ── HERO ── -->
+    <section class="hero">
+        <nav class="navbar">
             <div class="logo">
                 <div class="logo-icon">
                     <span class="icon-letter">A</span>
                 </div>
-                <h1>Avaliação Online</h1>
+                <span class="logo-name">Avaliação Online</span>
             </div>
-            <div class="timer">
-                <div class="timer-icon">⏱</div>
-                <span class="timer-text">Tempo restante: <strong>45:00</strong></span>
-            </div>
-        </div>
-    </header>
+            <span class="nav-tag">2025 · 1º Semestre</span>
+        </nav>
 
-    <!-- Container principal -->
-    <main class="container">
-
-        <!-- Barra de progresso -->
-        <div class="progress-section">
-            <div class="progress-info">
-                <span class="question-counter">Questão 1 de 10</span>
-                <span class="progress-percentage">10%</span>
-            </div>
-            <div class="progress-bar">
-                <div class="progress-fill" style="width: 10%;"></div>
-            </div>
-        </div>
-
-        <!-- Card da questão -->
-        <div class="question-card">
-            <div class="question-header">
-                <span class="question-badge">Múltipla Escolha</span>
-                <span class="question-points">2.0 pontos</span>
-            </div>
-            
-            <div class="question-content">
-                <h2 class="question-title">
-                    Qual das seguintes estruturas de dados opera segundo o princípio LIFO (Last In, First Out)?
-                </h2>
-            </div>
-
-            <form class="options-container" method="get" action="questao2.html">
-                <label class="option">
-                    <input type="radio" name="q1" value="a">
-                    <div class="option-content">
-                        <span class="option-letter">A</span>
-                        <span class="option-text">Fila (Queue)</span>
-                    </div>
-                </label>
-
-                <label class="option">
-                    <input type="radio" name="q1" value="b">
-                    <div class="option-content">
-                        <span class="option-letter">B</span>
-                        <span class="option-text">Pilha (Stack)</span>
-                    </div>
-                </label>
-
-                <label class="option">
-                    <input type="radio" name="q1" value="c">
-                    <div class="option-content">
-                        <span class="option-letter">C</span>
-                        <span class="option-text">Lista Encadeada (Linked List)</span>
-                    </div>
-                </label>
-
-                <label class="option">
-                    <input type="radio" name="q1" value="d">
-                    <div class="option-content">
-                        <span class="option-letter">D</span>
-                        <span class="option-text">Árvore Binária (Binary Tree)</span>
-                    </div>
-                </label>
-
-                <!-- Botões de navegação dentro do form -->
-                <div class="navigation-buttons">
-                    <button type="button" class="btn btn-secondary" disabled>
-                        <span>← Anterior</span>
-                    </button>
-                    
-                    <button type="submit" class="btn btn-primary">
-                        <span>Salvar e Avançar</span>
-                    </button>
-
-                    <a href="questao2.html" class="btn btn-secondary">
-                        <span>Próxima →</span>
-                    </a>
+        <div class="hero-content">
+            <div class="hero-left">
+                <div class="hero-eyebrow">
+                    <span class="eyebrow-dot"></span>
+                    <span>Prova disponível</span>
                 </div>
-            </form>
-        </div>
 
-        <!-- Painel lateral de navegação das questões -->
-        <div class="questions-panel">
-            <h3>Navegação Rápida</h3>
-            <div class="questions-grid">
-                <a href="index.html" class="question-number current">1</a>
-                <a href="questao2.html" class="question-number">2</a>
-                <a href="questao3.html" class="question-number">3</a>
-                <a href="questao4.html" class="question-number">4</a>
-                <a href="questao5.html" class="question-number">5</a>
-                <a href="questao6.html" class="question-number">6</a>
-                <a href="questao7.html" class="question-number">7</a>
-                <a href="questao8.html" class="question-number">8</a>
-                <a href="questao9.html" class="question-number">9</a>
-                <a href="questao10.html" class="question-number">10</a>
-            </div>
-            <div class="panel-legend">
-                <div class="legend-item">
-                    <span class="legend-badge answered"></span>
-                    <span>Respondida</span>
-                </div>
-                <div class="legend-item">
-                    <span class="legend-badge current"></span>
-                    <span>Atual</span>
-                </div>
-                <div class="legend-item">
-                    <span class="legend-badge unanswered"></span>
-                    <span>Não respondida</span>
+                <h1 class="hero-title">
+                    Avaliação de<br>
+                    <em>Fundamentos</em><br>
+                    de Tecnologia
+                </h1>
+
+                <p class="hero-desc">
+                    Bem-vindo à sua avaliação. Leia cada questão com atenção, administre seu tempo e responda com confiança. Boa prova!
+                </p>
+
+                <div class="entry-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="nomeAluno">Nome completo</label>
+                            <input
+                                type="text"
+                                id="nomeAluno"
+                                class="form-input"
+                                placeholder="Digite seu nome..."
+                                autocomplete="off"
+                            >
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="turmaAluno">Turma</label>
+                            <div class="select-wrapper">
+                                <select id="turmaAluno" class="form-select">
+                                    <option value="" disabled selected>Selecione sua turma</option>
+                                    <option value="IDEV3">IDEV3 (Desenvolvimento de Sistemas)</option>
+                                    <option value="IMEC3">IMEC3 (Mecânica)</option>
+                                    <option value="IELE3">IELE3 (Elétrica)</option>
+                                </select>
+                                <span class="select-arrow">▾</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="form-error" id="formError"></p>
+                    <div class="hero-actions">
+                        <button onclick="iniciarProva()" class="btn btn-white">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            Iniciar Prova
+                        </button>
+                        <a href="#instruções" class="btn btn-ghost">
+                            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                            Ver Instruções
+                        </a>
+                    </div>
                 </div>
             </div>
-            <a href="finalizar.html" class="btn btn-finish">Finalizar Prova</a>
+
+            <div class="hero-right">
+                <div class="info-card">
+                    <div class="info-card-title">Detalhes da Prova</div>
+                    <div class="info-list">
+                        <div class="info-item">
+                            <div class="info-icon">📋</div>
+                            <div class="info-item-text">
+                                <div class="info-item-label">Questões</div>
+                                <div class="info-item-value">10 questões de múltipla escolha</div>
+                            </div>
+                        </div>
+                        <hr class="info-divider">
+                        <div class="info-item">
+                            <div class="info-icon">⏱</div>
+                            <div class="info-item-text">
+                                <div class="info-item-label">Duração</div>
+                                <div class="info-item-value">45 minutos</div>
+                            </div>
+                        </div>
+                        <hr class="info-divider">
+                        <div class="info-item">
+                            <div class="info-icon">⭐</div>
+                            <div class="info-item-text">
+                                <div class="info-item-label">Pontuação total</div>
+                                <div class="info-item-value">10.0 pontos (2.0 por questão)</div>
+                            </div>
+                        </div>
+                        <hr class="info-divider">
+                        <div class="info-item">
+                            <div class="info-icon">🎯</div>
+                            <div class="info-item-text">
+                                <div class="info-item-label">Média para aprovação</div>
+                                <div class="info-item-value">6.0 pontos (60%)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-    </main>
-    <script src="script.js"></script>
+    </section>
+
+    <!-- ── INSTRUÇÕES ── -->
+    <section class="section" id="instruções">
+        <p class="section-eyebrow">Como funciona</p>
+        <h2 class="section-title">Instruções de Realização</h2>
+        <p class="section-desc">Siga os passos abaixo para completar sua avaliação com sucesso.</p>
+
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-num">01</div>
+                <div class="step-title">Leia com atenção</div>
+                <p class="step-desc">Leia cada questão por completo antes de escolher sua resposta. Considere todas as alternativas cuidadosamente.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">02</div>
+                <div class="step-title">Salve e avance</div>
+                <p class="step-desc">Ao selecionar uma alternativa, clique em "Salvar e Avançar" para registrar sua resposta e ir para a próxima questão.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">03</div>
+                <div class="step-title">Revise e finalize</div>
+                <p class="step-desc">Use a navegação rápida para revisar questões pendentes. Quando estiver pronto, clique em "Finalizar Prova".</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── TÓPICOS ── -->
+    <section class="topics-section">
+        <div class="section">
+            <p class="section-eyebrow">Conteúdo cobrado</p>
+            <h2 class="section-title">Tópicos da Avaliação</h2>
+            <p class="section-desc">A prova abrange os seguintes temas estudados ao longo do semestre.</p>
+
+            <div class="topics-grid">
+                <div class="topic-item">
+                    <span class="topic-icon">📦</span>
+                    <span class="topic-text">Estruturas de Dados (Pilha, Fila, Lista)</span>
+                </div>
+                <div class="topic-item">
+                    <span class="topic-icon">🧬</span>
+                    <span class="topic-text">Orientação a Objetos (Herança, Polimorfismo)</span>
+                </div>
+                <div class="topic-item">
+                    <span class="topic-icon">🗄️</span>
+                    <span class="topic-text">Banco de Dados e SQL</span>
+                </div>
+                <div class="topic-item">
+                    <span class="topic-icon">🌐</span>
+                    <span class="topic-text">Redes e Protocolos de Internet</span>
+                </div>
+                <div class="topic-item">
+                    <span class="topic-icon">🔒</span>
+                    <span class="topic-text">Segurança da Informação</span>
+                </div>
+                <div class="topic-item">
+                    <span class="topic-icon">⚙️</span>
+                    <span class="topic-text">Algoritmos e Lógica de Programação</span>
+                </div>
+                <div class="topic-item">
+                    <span class="topic-icon">🎨</span>
+                    <span class="topic-text">Desenvolvimento Web (HTML, CSS)</span>
+                </div>
+                <div class="topic-item">
+                    <span class="topic-icon">☁️</span>
+                    <span class="topic-text">Sistemas Operacionais e Computação em Nuvem</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── CTA ── -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2 class="cta-title">Pronto para começar?</h2>
+            <p class="cta-desc">O cronômetro só inicia quando você abrir a primeira questão. Boa sorte!</p>
+            <a href="#inicio-form" class="btn btn-white" onclick="document.getElementById('nomeAluno').focus()">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Iniciar Prova Agora
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>Sistema de Avaliação Online &nbsp;·&nbsp; Todos os direitos reservados &nbsp;·&nbsp; 2025</p>
+    </footer>
+
+    <script>
+        // Limpa dados de prova anterior ao acessar a tela de início
+        localStorage.removeItem("respostas");
+        localStorage.removeItem("tempoRestante");
+
+        function iniciarProva() {
+            const nome = document.getElementById("nomeAluno").value.trim();
+            const turma = document.getElementById("turmaAluno").value;
+            const errorEl = document.getElementById("formError");
+            const nomeInput = document.getElementById("nomeAluno");
+            const selectWrapper = document.getElementById("turmaAluno").closest(".select-wrapper");
+
+            // Reset erros
+            nomeInput.classList.remove("error");
+            selectWrapper.classList.remove("error");
+            errorEl.textContent = "";
+
+            if (!nome && !turma) {
+                nomeInput.classList.add("error");
+                selectWrapper.classList.add("error");
+                errorEl.textContent = "⚠ Preencha seu nome e selecione sua turma para continuar.";
+                return;
+            }
+            if (!nome) {
+                nomeInput.classList.add("error");
+                errorEl.textContent = "⚠ Digite seu nome completo para continuar.";
+                return;
+            }
+            if (!turma) {
+                selectWrapper.classList.add("error");
+                errorEl.textContent = "⚠ Selecione sua turma para continuar.";
+                return;
+            }
+
+            // Salva dados do aluno
+            localStorage.setItem("alunoNome", nome);
+            localStorage.setItem("alunoTurma", turma);
+
+            window.location.href = "questao1.html";
+        }
+
+        // Permite submeter com Enter no campo nome
+        document.getElementById("nomeAluno").addEventListener("keydown", function(e) {
+            if (e.key === "Enter") iniciarProva();
+        });
+    </script>
 </body>
 </html>
